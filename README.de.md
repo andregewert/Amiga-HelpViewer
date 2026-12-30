@@ -7,12 +7,28 @@ Hilfe eines Programms: links ein Inhaltsverzeichnis mit den Titeln der Seiten, r
 ausgewählte Seite. Er ist für den Editor [TinyDev](https://github.com/andregewert/Amiga-TinyDev)
 entstanden und funktioniert mit jedem Verzeichnis aus HTML-Seiten.
 
-* Das Inhaltsverzeichnis entsteht aus den Dateien selbst, ein Index ist nicht nötig
+## Warum HelpViewer?
+
+* **Kein eigenes Dateiformat:** Eine Hilfe besteht aus ganz normalen HTML-Dateien in einem
+  Verzeichnis. Es gibt keine besondere Syntax zu lernen, keinen Compiler und keine Projektdatei.
+* **Ein Texteditor genügt:** Mehr ist zum Schreiben einer Hilfe nicht nötig. Das
+  Inhaltsverzeichnis entsteht von selbst aus den Titeln der Seiten.
+* **Markdown, wenn man möchte:** Wer seine Texte lieber in Markdown schreibt, wandelt sie mit dem
+  mitgelieferten `mdtohtml` um. Das ist für Entwickler sehr bequem, aber keine Voraussetzung.
+* **Überall lesbar:** Dieselben Seiten lassen sich im Lieblings-Browser ansehen, auf dem Amiga und
+  auf jedem anderen Rechner, und unverändert ins Internet stellen.
+* **Leicht und schnell:** Der HelpViewer ist ein kleines Programm und kein ausgewachsener Browser.
+  Dafür zeigt er immer ein übersichtliches Inhaltsverzeichnis an.
+* **Hervorragend drucken:** Seiten werden über den Druckertreiber ausgegeben oder als PostScript
+  oder PDF gespeichert, mit Papierformat, Rändern und Seitenzahlen.
+
+## Weitere Funktionen
+
 * Mehrere Sprachen: die Schublade der eigenen Sprache wird geöffnet
 * Startseite, Zurück und Vor, Text kopieren, Links ins Internet
-* Druckt die Seite als Grafik, PostScript oder PDF
 * Ein Fenster pro Anwendung, auch bei mehrfachem Aufruf der Hilfe
-* `mdtohtml` (liegt bei) macht Hilfeseiten aus Markdown-Dateien und meldet tote Links
+* `mdtohtml` meldet tote Links
+* MIT-Lizenz: Der HelpViewer darf mit eigenen Programmen weitergegeben werden
 
 ## Voraussetzungen
 

@@ -12,15 +12,33 @@ program: a table of contents with the titles of the pages on the left, the
 selected page on the right. It was made for the editor TinyDev and works with
 any directory of HTML pages.
 
- - the table of contents comes from the files themselves, no index needed
+Why HelpViewer?
+---------------
+ - No file format of its own: a help consists of ordinary HTML files in a
+   directory. There is no special syntax to learn, no compiler and no project
+   file.
+ - A text editor is enough: nothing else is needed to write a help. The table
+   of contents makes itself from the titles of the pages.
+ - Markdown, if you like: if you prefer to write in Markdown, convert your
+   texts with mdtohtml (included). This is very convenient for developers,
+   but not required.
+ - Readable everywhere: the same pages can be viewed in your favourite
+   browser, on the Amiga and on any other computer, and put on the web as
+   they are.
+ - Light and fast: HelpViewer is a small program, not a full browser. In
+   return it always shows a clear table of contents.
+ - Excellent printing: pages go to the printer through its driver or are
+   saved as PostScript or PDF, with paper size, margins and page numbers.
+
+More features
+-------------
  - several languages: the drawer of the user's language is opened
  - Home, Back and Forward, copying text, links to the web through OpenURL
- - prints the page as graphics, PostScript or PDF
  - one window per application, however often its help is called (PORTNAME)
  - English and German
 
-mdtohtml converts Markdown files into such help pages from the Shell and
-reports dead links.
+mdtohtml converts Markdown files into help pages from the Shell and reports
+dead links.
 
 HelpViewer may be delivered with your own programs (MIT License).
 
@@ -58,15 +76,35 @@ Hilfe eines Programms: links ein Inhaltsverzeichnis mit den Titeln der Seiten,
 rechts die ausgewählte Seite. Er ist für den Editor TinyDev entstanden und
 funktioniert mit jedem Verzeichnis aus HTML-Seiten.
 
- - das Inhaltsverzeichnis entsteht aus den Dateien selbst
+Warum HelpViewer?
+-----------------
+ - Kein eigenes Dateiformat: Eine Hilfe besteht aus ganz normalen
+   HTML-Dateien in einem Verzeichnis. Es gibt keine besondere Syntax zu
+   lernen, keinen Compiler und keine Projektdatei.
+ - Ein Texteditor genügt: Mehr ist zum Schreiben einer Hilfe nicht nötig. Das
+   Inhaltsverzeichnis entsteht von selbst aus den Titeln der Seiten.
+ - Markdown, wenn man möchte: Wer seine Texte lieber in Markdown schreibt,
+   wandelt sie mit dem mitgelieferten mdtohtml um. Das ist für Entwickler
+   sehr bequem, aber keine Voraussetzung.
+ - Überall lesbar: Dieselben Seiten lassen sich im Lieblings-Browser ansehen,
+   auf dem Amiga und auf jedem anderen Rechner, und unverändert ins Internet
+   stellen.
+ - Leicht und schnell: Der HelpViewer ist ein kleines Programm und kein
+   ausgewachsener Browser. Dafür zeigt er immer ein übersichtliches
+   Inhaltsverzeichnis an.
+ - Hervorragend drucken: Seiten werden über den Druckertreiber ausgegeben
+   oder als PostScript oder PDF gespeichert, mit Papierformat, Rändern und
+   Seitenzahlen.
+
+Weitere Funktionen
+------------------
  - mehrere Sprachen: die Schublade der eigenen Sprache wird geöffnet
  - Startseite, Zurück und Vor, Text kopieren, Links ins Internet mit OpenURL
- - druckt die Seite als Grafik, PostScript oder PDF
  - ein Fenster pro Anwendung, auch bei mehrfachem Aufruf (PORTNAME)
  - Englisch und Deutsch
 
-mdtohtml wandelt in der Shell Markdown-Dateien in solche Hilfeseiten um und
-meldet tote Links.
+mdtohtml wandelt in der Shell Markdown-Dateien in Hilfeseiten um und meldet
+tote Links.
 
 Der HelpViewer darf mit eigenen Programmen weitergegeben werden (MIT-Lizenz).
 

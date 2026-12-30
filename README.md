@@ -7,12 +7,28 @@ a table of contents with the titles of the pages on the left, the selected page 
 was made for the editor [TinyDev](https://github.com/andregewert/Amiga-TinyDev) and works with any
 directory of HTML pages.
 
-* The table of contents comes from the files themselves, no index is needed
+## Why HelpViewer?
+
+* **No file format of its own:** a help consists of ordinary HTML files in a directory. There is
+  no special syntax to learn, no compiler and no project file.
+* **A text editor is enough:** nothing else is needed to write a help. The table of contents makes
+  itself from the titles of the pages.
+* **Markdown, if you like:** if you prefer to write in Markdown, convert your texts with
+  `mdtohtml` (included). This is very convenient for developers, but not required.
+* **Readable everywhere:** the same pages can be viewed in your favourite browser, on the Amiga
+  and on any other computer, and put on the web as they are.
+* **Light and fast:** HelpViewer is a small program, not a full browser. In return it always shows
+  a clear table of contents.
+* **Excellent printing:** pages go to the printer through its driver or are saved as PostScript or
+  PDF, with paper size, margins and page numbers.
+
+## More features
+
 * Several languages: the drawer of the user's language is opened
 * Home, Back and Forward, copying text, links to the web
-* Prints the page as graphics, PostScript or PDF
 * One window per application, however often its help is called
-* `mdtohtml` (included) makes help pages from Markdown files and reports dead links
+* `mdtohtml` reports dead links
+* MIT License: deliver HelpViewer with your own programs
 
 ## Requirements
 

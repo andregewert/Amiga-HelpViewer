@@ -1,6 +1,25 @@
 # Eigene Hilfeseiten erstellen
 
-Eine Hilfe ist ein Verzeichnis mit HTML-Dateien.
+Eine Hilfe ist ein Verzeichnis mit HTML-Dateien. Zum Erstellen reicht ein
+Texteditor.
+
+## Die erste Seite
+
+Diese Zeilen, als `index.html` in einem leeren Verzeichnis gespeichert, sind
+bereits eine vollständige Hilfe:
+
+    <html>
+    <head><title>Mein Programm</title></head>
+    <body>
+    <h1>Mein Programm</h1>
+    <p>Willkommen! Weiter geht es mit der <a href="1-start.html">Bedienung</a>.</p>
+    </body>
+    </html>
+
+Jede weitere HTML-Datei erscheint automatisch im Inhaltsverzeichnis. Ob alles
+stimmt, zeigt der HelpViewer oder jeder Browser.
+
+## Aufbau
 
 - Die Seiten werden nach ihren Dateinamen sortiert, Zahlen zählen dabei als
   Ganzes: `2-...` steht vor `10-...`. Angezeigt wird der Titel der Seite.
@@ -10,10 +29,12 @@ Eine Hilfe ist ein Verzeichnis mit HTML-Dateien.
   die Sprachen von AmigaOS (`english`, `deutsch` usw.). Der HelpViewer öffnet
   automatisch die passende Sprache.
 
-## Mit Markdown
+## Bequemer mit Markdown (optional)
 
-Einfacher als HTML ist Markdown. Das mitgelieferte Programm `mdtohtml` wandelt
-ein ganzes Verzeichnis um:
+Statt HTML von Hand zu schreiben, können die Seiten auch aus Markdown-Dateien
+erzeugt werden. Für Entwickler, die ihre Dokumentation ohnehin in Markdown
+schreiben, ist das besonders bequem. Das mitgelieferte Programm `mdtohtml`
+wandelt ein ganzes Verzeichnis um:
 
     mdtohtml FROM src ALL TO Help TEMPLATE template.html
 
