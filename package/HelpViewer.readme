@@ -46,7 +46,8 @@ Installation
 ------------
 Double-click Install, or start HelpViewer directly from the archive. The
 classes dirtree.gadget and html.gadget are included; if they are installed in
-SYS:Classes/Gadgets/, those are used. For TrueType fonts install
+SYS:Classes/Gadgets/, those are used. The installer puts them there as well if
+you want to use them in other programs. For TrueType fonts install
 htmlttf.gadget from dev/gui/html_gadget.lha.
 
 Everything about the options and about making help pages is in the drawer
@@ -112,8 +113,10 @@ Installation
 ------------
 Install doppelklicken oder den HelpViewer direkt aus dem Archiv starten. Die
 Klassen dirtree.gadget und html.gadget liegen bei; sind sie in
-SYS:Classes/Gadgets/ installiert, werden diese benutzt. Für Truetype-Schriften
-htmlttf.gadget aus dev/gui/html_gadget.lha installieren.
+SYS:Classes/Gadgets/ installiert, werden diese benutzt. Auf Wunsch
+installiert der Installer sie zusätzlich dort, damit auch andere Programme
+sie benutzen können. Für Truetype-Schriften htmlttf.gadget aus
+dev/gui/html_gadget.lha installieren.
 
 Alles über die Optionen und das Erstellen von Hilfeseiten steht in der
 Schublade Help: einfach mit dem HelpViewer öffnen.

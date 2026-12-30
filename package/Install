@@ -4,9 +4,11 @@
 ; Copyright (c) 2026 André Gewert, MIT License
 ;
 ; Everything goes into one drawer: HelpViewer finds its classes, catalogs and
-; help pages there (PROGDIR:), so removing the drawer removes HelpViewer. Its
-; icon holds the user's settings as tool types: if there is such an icon
-; already, the user chooses to keep it or to take that of the chosen set.
+; help pages there (PROGDIR:), so removing the drawer removes HelpViewer. If
+; chosen, copies of mdtohtml and the gadget classes also go to C: and
+; SYS:Classes/Gadgets. HelpViewer's icon holds the user's settings as tool
+; types: if there is such an icon already, the user chooses to keep it or to
+; take that of the chosen set.
 ;
 (set #l (if (= @language "deutsch") 1 0))
 (set @app-name "HelpViewer")
@@ -42,6 +44,23 @@
     (if (exists (tackon #dest #name))
         (delete (tackon #dest #name))))
 
+; an installed class is preferred to the one in HelpViewer's drawer: if an
+; earlier installation has put ours there, an update should renew it
+(set #global (if (exists "SYS:Classes/Gadgets/dirtree.gadget" (noreq)) 2 0))
+
+(set #parts
+    (askoptions
+        (prompt (select #l "What should be installed besides HelpViewer?" "Was soll außer dem HelpViewer installiert werden?"))
+        (help
+            (select #l
+                "HelpViewer does not need the copies in C: and SYS:Classes, as it finds everything in its own drawer. They are for other programs and for the Shell.\n\nThe gadget classes are dirtree.gadget and html.gadget. A newer version that is already installed is not replaced.\n\n"
+                "Der HelpViewer selbst braucht die Kopien in C: und SYS:Classes nicht, er findet alles in seiner eigenen Schublade. Sie sind für andere Programme und die Shell gedacht.\n\nDie Gadget-Klassen sind dirtree.gadget und html.gadget. Eine bereits installierte neuere Version wird nicht ersetzt.\n\n")
+            @askoptions-help)
+        (choices
+            (select #l "An additional copy of mdtohtml in C:" "Eine zusätzliche Kopie von mdtohtml in C:")
+            (select #l "The gadget classes for other programs too, in SYS:Classes" "Die Gadget-Klassen auch für andere Programme, in SYS:Classes"))
+        (default #global)))
+
 (set #style
     (askchoice
         (prompt (select #l "Which icons do you want? The Masonicons were made by Martin \"Mason\" Merz."
@@ -63,13 +82,6 @@
 (if (= (exists #dest) 0)
     (makedir #dest))
 (set @default-dest #dest)
-
-(set #c
-    (askbool
-        (prompt (select #l "Install an additional copy of mdtohtml in C:?" "Eine zusätzliche Kopie von mdtohtml in C: installieren?"))
-        (help @askbool-help)
-        (choices (select #l "Yes" "Ja") (select #l "No" "Nein"))
-        (default 0)))
 
 (P_COPYFILE "HelpViewer")
 (P_COPYFILE "mdtohtml")
@@ -130,13 +142,26 @@
         (dest #parent)
         (newname "HelpViewer.info")))
 
-(if #c
+(if (IN #parts 0)
     (copyfiles
         (prompt (select #l "Copying mdtohtml to C:" "mdtohtml wird nach C: kopiert"))
         (help @copyfiles-help)
         (source "mdtohtml")
         (dest "C:")
         (confirm)))
+
+; the gadget classes for all programs; copylib keeps a newer version
+(procedure P_CLASS #class
+    (copylib
+        (prompt (cat (select #l "Installing " "Installiere ") #class " in SYS:Classes/Gadgets"))
+        (help @copylib-help)
+        (source (tackon "Classes/Gadgets" #class))
+        (dest "SYS:Classes/Gadgets")
+        (confirm)))
+(if (IN #parts 1)
+    (
+        (P_CLASS "dirtree.gadget")
+        (P_CLASS "html.gadget")))
 
 (exit
     (select #l

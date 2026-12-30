@@ -31,7 +31,8 @@ Gemeinsame Regeln aller Amiga-Projekte (Submodule `amiga-devkit/`, gepinnt auf e
 - **html.gadget:** Eine installierte Klasse geht der beigelegten vor. Der HelpViewer muss mit 1.2
   laufen; `HTMLM_HandleKey` gibt es erst ab 1.3.
 - **Installation:** alles in einer Schublade, auch Kataloge und Klassen (`PROGDIR:`), anders als
-  der Styleguide vorsieht. Ein Update lässt das Icon mit den Einstellungen auf Wunsch stehen.
+  der Styleguide vorsieht. Zusätzliche Kopien gibt es nur auf Wunsch: `mdtohtml` in `C:`, die
+  Klassen in `SYS:Classes/Gadgets` (vorgewählt, wenn `dirtree.gadget` dort schon liegt). Ein Update lässt das Icon mit den Einstellungen auf Wunsch stehen.
 - **Kein stdio** im Programm (Workbench-Start).
 - **PORTNAME:** öffentlicher Port `HELPVIEWER.<NAME>`; ein weiterer Start schickt eine
   `OpenMessage` mit vollem Pfad und endet. TinyDev verlässt sich darauf.
