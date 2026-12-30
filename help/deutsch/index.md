@@ -29,3 +29,8 @@ Inhaltsverzeichnis mit den Titeln der Seiten, rechts die ausgewählte Seite.
 - [Optionen und Tooltypes](2-options.md)
 - [Eigene Hilfeseiten erstellen](3-help-pages.md)
 - [Drucken](4-printing.md)
+
+## Icons
+
+Die Masonicons, die als Icons für den HelpViewer voreingestellt sind, hat
+Martin "Mason" Merz gestaltet: <http://www.masonicons.info/>. Vielen Dank dafür!

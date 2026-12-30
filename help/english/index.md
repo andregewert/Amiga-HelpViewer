@@ -27,3 +27,8 @@ of the pages on the left, the selected page on the right.
 - [Options and tool types](2-options.md)
 - [Making help pages](3-help-pages.md)
 - [Printing](4-printing.md)
+
+## Icons
+
+The Masonicons, the preset icons of HelpViewer, were made by Martin "Mason"
+Merz: <http://www.masonicons.info/>. Many thanks for them!

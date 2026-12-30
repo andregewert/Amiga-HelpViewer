@@ -65,6 +65,12 @@ make check    # Host-Tests
 make dist     # Aminet-Archiv dist/HelpViewer.lha
 ```
 
+## Icons
+
+Die **Masonicons** im Archiv hat **Martin "Mason" Merz** gestaltet
+([masonicons.info](http://www.masonicons.info/)). Vielen Dank dafür! Sie werden mit seiner
+freundlichen Genehmigung benutzt und stehen nicht unter der MIT-Lizenz.
+
 ## Autor
 
 **André Gewert**  
@@ -81,6 +87,4 @@ geschrieben. Konzept, Entscheidungen und Tests auf dem Amiga: André Gewert.
 ## Lizenz
 
 MIT, siehe [LICENSE](LICENSE). Die benutzten Bibliotheken haben eigene Lizenzen: md4c (in
-`mdtohtml`) MIT, die Header von openurl.library siehe deren Projekt. Die Masonicons stammen von
-Martin "Mason" Merz ([masonicons.info](http://masonicons.info/)) und werden mit seiner freundlichen
-Genehmigung benutzt; sie stehen nicht unter der MIT-Lizenz.
+`mdtohtml`) MIT, die Header von openurl.library siehe deren Projekt.
