@@ -28,7 +28,7 @@ typedef struct ToolTypeEntry {
  */
 const char *hv_text(LONG id);
 
-/** A text in the user's language (hv_text(); TinyDev's own S() is another). */
+/** A text in the user's language (hv_text()). */
 #define S(id) hv_text(id)
 
 /**

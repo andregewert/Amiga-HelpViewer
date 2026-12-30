@@ -1,0 +1,144 @@
+;
+; $VER: Install_HelpViewer 1.0 (15.11.2026)
+; Installer script for HelpViewer
+; Copyright (c) 2026 André Gewert, MIT License
+;
+; Everything goes into one drawer: HelpViewer finds its classes, catalogs and
+; help pages there (PROGDIR:), so removing the drawer removes HelpViewer. Its
+; icon holds the user's settings as tool types: if there is such an icon
+; already, the user chooses to keep it or to take that of the chosen set.
+;
+(set #l (if (= @language "deutsch") 1 0))
+(set @app-name "HelpViewer")
+(set @default-dest "Work:")
+
+(welcome
+    (select #l
+        "Welcome to the installation of HelpViewer, a viewer for help pages in HTML, with mdtohtml. Everything goes into one drawer. When updating, choose the same place again. Please quit HelpViewer first."
+        "Willkommen zur Installation von HelpViewer, einem Betrachter für Hilfeseiten in HTML, mit mdtohtml. Alles kommt in eine Schublade. Für ein Update wählen Sie denselben Ort. Bitte beenden Sie vorher den HelpViewer."))
+
+; copies one file of the archive to #dest
+(procedure P_COPYFILE #file
+    (copyfiles
+        (prompt (cat (select #l "Copying " "Kopiere ") #file))
+        (help @copyfiles-help)
+        (source #file)
+        (dest #dest)))
+
+; copies a drawer of the archive with all it holds to #dest
+(procedure P_COPYDIR #dir
+    (
+        (if (= (exists (tackon #dest #dir)) 0)
+            (makedir (tackon #dest #dir)))
+        (copyfiles
+            (prompt (cat (select #l "Copying " "Kopiere ") #dir))
+            (help @copyfiles-help)
+            (source #dir)
+            (dest (tackon #dest #dir))
+            (all))))
+
+; removes a file of #dest if it is there
+(procedure P_DROP #name
+    (if (exists (tackon #dest #name))
+        (delete (tackon #dest #name))))
+
+(set #style
+    (askchoice
+        (prompt (select #l "Which icons do you want? The Masonicons were made by Martin \"Mason\" Merz."
+                           "Welche Icons möchten Sie? Die Masonicons stammen von Martin \"Mason\" Merz."))
+        (help @askchoice-help)
+        (choices "Classic" "Modern Icons" "NewIcons" "Masonicons")
+        (default 3)))
+(set #set (tackon "Icons" (select #style "Classic" "ModernIcons" "NewIcons" "Masonicons")))
+
+(set #dest
+    (askdir
+        (prompt (select #l "Where should HelpViewer go? A drawer \"HelpViewer\" will be created there."
+                           "Wohin soll der HelpViewer? Dort wird eine Schublade \"HelpViewer\" angelegt."))
+        (help @askdir-help)
+        (default @default-dest)))
+; for an update, the drawer itself may have been chosen
+(if (<> (fileonly #dest) "HelpViewer")
+    (set #dest (tackon #dest "HelpViewer")))
+(if (= (exists #dest) 0)
+    (makedir #dest))
+(set @default-dest #dest)
+
+(set #c
+    (askbool
+        (prompt (select #l "Install an additional copy of mdtohtml in C:?" "Eine zusätzliche Kopie von mdtohtml in C: installieren?"))
+        (help @askbool-help)
+        (choices (select #l "Yes" "Ja") (select #l "No" "Nein"))
+        (default 0)))
+
+(P_COPYFILE "HelpViewer")
+(P_COPYFILE "mdtohtml")
+(P_COPYFILE "HelpViewer.readme")
+(P_COPYFILE "LICENSE")
+(P_COPYDIR "Classes")
+(P_COPYDIR "Catalogs")
+(P_COPYDIR "Help")
+(P_COPYDIR "Licenses")
+
+; an icon already there may hold settings, or be another from the archive
+(set #icon (tackon #dest "HelpViewer.info"))
+(set #kept (cat #icon ".keep"))
+(set #keep 0)
+(if (exists #icon)
+    (set #keep
+        (askbool
+            (prompt (select #l
+                "There is an icon of HelpViewer in this drawer already. It holds your settings as tool types. Keep it, or replace it with the chosen icon?"
+                "In dieser Schublade liegt bereits ein Icon des HelpViewers. Es enthält Ihre Einstellungen als Tooltypes. Behalten oder durch das gewählte Icon ersetzen?"))
+            (help @askbool-help)
+            (choices (select #l "Keep" "Behalten") (select #l "Replace" "Ersetzen"))
+            (default 1))))
+
+; the icon with settings steps aside while the set is copied
+(if #keep
+    (
+        (if (exists #kept)
+            (delete #kept))
+        (rename #icon #kept)))
+(copyfiles
+    (prompt (select #l "Copying the icons" "Kopiere die Icons"))
+    (help @copyfiles-help)
+    (source #set)
+    (dest #dest)
+    (all))
+(if #keep
+    (
+        (if (exists #icon)
+            (delete #icon))
+        (rename #kept #icon)))
+
+; the set also holds icons of what is not installed here
+(P_DROP "HelpViewer-Drawer.info")
+(P_DROP "Install.info")
+(P_DROP "Icons.info")
+; who made the Masonicons is said in the archive's set
+(P_DROP "AUTHOR")
+(P_DROP "AUTHOR.info")
+
+; the drawer's own icon: an update leaves it where the user has put it
+(set #parent (pathonly #dest))
+(if (OR (= #keep 0) (= (exists (tackon #parent "HelpViewer.info")) 0))
+    (copyfiles
+        (prompt (select #l "Copying the drawer's icon" "Kopiere das Icon der Schublade"))
+        (help @copyfiles-help)
+        (source (tackon #set "HelpViewer-Drawer.info"))
+        (dest #parent)
+        (newname "HelpViewer.info")))
+
+(if #c
+    (copyfiles
+        (prompt (select #l "Copying mdtohtml to C:" "mdtohtml wird nach C: kopiert"))
+        (help @copyfiles-help)
+        (source "mdtohtml")
+        (dest "C:")
+        (confirm)))
+
+(exit
+    (select #l
+        "HelpViewer has been installed."
+        "Der HelpViewer ist installiert."))

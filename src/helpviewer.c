@@ -182,7 +182,7 @@ typedef struct Visit {
 /**
  * A later start of a HelpViewer with the same PORTNAME passes its location
  * to the running one through the public port and ends (one viewer per
- * application, e.g. when TinyDev's Help is used again). The running viewer
+ * application, e.g. when its Help command is used again). The running viewer
  * replies once it has taken the location.
  */
 typedef struct OpenMessage {
@@ -1096,7 +1096,7 @@ static void wb_options(struct WBStartup *wbs)
 }
 
 /**
- * @brief Open one of TinyDev's classes: installed, or next to the program.
+ * @brief Open a gadget class: installed, or next to the program.
  * @param name The class file name.
  * @param version_needed The version needed.
  * @return The library, or NULL.

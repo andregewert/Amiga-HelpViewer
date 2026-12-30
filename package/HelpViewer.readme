@@ -1,0 +1,99 @@
+Short:        Viewer for HTML help pages, OS 3.2
+Author:       André Gewert <agewert@ubergeek.de>
+Uploader:     André Gewert <agewert@ubergeek.de>
+Type:         text/hyper
+Version:      1.0
+Architecture: m68k-amigaos >= 3.2.0
+Requires:     AmigaOS 3.2
+Distribution: Aminet
+
+HelpViewer shows a directory of HTML pages, for example the help of a
+program: a table of contents with the titles of the pages on the left, the
+selected page on the right. It was made for the editor TinyDev and works with
+any directory of HTML pages.
+
+ - the table of contents comes from the files themselves, no index needed
+ - several languages: the drawer of the user's language is opened
+ - Home, Back and Forward, copying text, links to the web through OpenURL
+ - prints the page as graphics, PostScript or PDF
+ - one window per application, however often its help is called (PORTNAME)
+ - English and German
+
+mdtohtml converts Markdown files into such help pages from the Shell and
+reports dead links.
+
+HelpViewer may be delivered with your own programs (MIT License).
+
+Installation
+------------
+Double-click Install, or start HelpViewer directly from the archive. The
+classes dirtree.gadget and html.gadget are included; if they are installed in
+SYS:Classes/Gadgets/, those are used. For TrueType fonts install
+htmlttf.gadget from dev/gui/html_gadget.lha.
+
+Everything about the options and about making help pages is in the drawer
+Help: open it with HelpViewer.
+
+Source code
+-----------
+https://github.com/andregewert/Amiga-HelpViewer
+Please clone it with git clone --recursive, as it uses submodules.
+
+Licence
+-------
+HelpViewer, dirtree.gadget, html.gadget and mdtohtml: MIT License, see
+LICENSE. mdtohtml contains md4c, see Licenses/md4c.license.
+The Masonicons were made by Martin "Mason" Merz (http://masonicons.info/) and
+are used with his kind permission; they are not covered by the MIT License.
+
+History
+-------
+1.0
+ - first release as a package of its own (part of TinyDev before)
+
+------------------------------------------------------------------------------
+
+Der HelpViewer zeigt ein Verzeichnis mit HTML-Seiten an, zum Beispiel die
+Hilfe eines Programms: links ein Inhaltsverzeichnis mit den Titeln der Seiten,
+rechts die ausgewählte Seite. Er ist für den Editor TinyDev entstanden und
+funktioniert mit jedem Verzeichnis aus HTML-Seiten.
+
+ - das Inhaltsverzeichnis entsteht aus den Dateien selbst
+ - mehrere Sprachen: die Schublade der eigenen Sprache wird geöffnet
+ - Startseite, Zurück und Vor, Text kopieren, Links ins Internet mit OpenURL
+ - druckt die Seite als Grafik, PostScript oder PDF
+ - ein Fenster pro Anwendung, auch bei mehrfachem Aufruf (PORTNAME)
+ - Englisch und Deutsch
+
+mdtohtml wandelt in der Shell Markdown-Dateien in solche Hilfeseiten um und
+meldet tote Links.
+
+Der HelpViewer darf mit eigenen Programmen weitergegeben werden (MIT-Lizenz).
+
+Installation
+------------
+Install doppelklicken oder den HelpViewer direkt aus dem Archiv starten. Die
+Klassen dirtree.gadget und html.gadget liegen bei; sind sie in
+SYS:Classes/Gadgets/ installiert, werden diese benutzt. Für Truetype-Schriften
+htmlttf.gadget aus dev/gui/html_gadget.lha installieren.
+
+Alles über die Optionen und das Erstellen von Hilfeseiten steht in der
+Schublade Help: einfach mit dem HelpViewer öffnen.
+
+Quellcode
+---------
+https://github.com/andregewert/Amiga-HelpViewer
+Bitte mit git clone --recursive klonen, da Submodule benutzt werden.
+
+Lizenz
+------
+HelpViewer, dirtree.gadget, html.gadget und mdtohtml: MIT-Lizenz, siehe
+LICENSE. mdtohtml enthält md4c, siehe Licenses/md4c.license.
+Die Masonicons stammen von Martin "Mason" Merz (http://masonicons.info/) und
+werden mit seiner freundlichen Genehmigung benutzt; sie stehen nicht unter
+der MIT-Lizenz.
+
+Versionsgeschichte
+------------------
+1.0
+ - erste Veröffentlichung als eigenes Paket (bisher Teil von TinyDev)

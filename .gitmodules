@@ -1,0 +1,15 @@
+[submodule "amiga-devkit"]
+	path = amiga-devkit
+	url = https://github.com/andregewert/Amiga-Devkit.git
+[submodule "external/html_gadget"]
+	path = external/html_gadget
+	url = https://github.com/andregewert/Amiga-HTML-Gadget.git
+[submodule "external/reaction_gadgets"]
+	path = external/reaction_gadgets
+	url = https://github.com/andregewert/Amiga-ReAction-Gadgets.git
+[submodule "external/mdtools"]
+	path = external/mdtools
+	url = https://github.com/andregewert/Amiga-Kickdown.git
+[submodule "external/openurl"]
+	path = external/openurl
+	url = https://github.com/jens-maus/libopenurl.git
