@@ -226,17 +226,7 @@ static void fmt_put(UBYTE c __asm("d0"), FmtOut *o __asm("a3"))
     if (o->p < o->end) *o->p++ = (char)c;
 }
 
-/**
- * @brief Format a text like sprintf() with RawDoFmt(), cut to the buffer.
- *
- * Numbers must be passed as long and formatted with %ld.
- *
- * @param[out] buf The buffer.
- * @param size Its size.
- * @param f The format.
- * @param ... Its arguments.
- */
-static void fmt(char *buf, LONG size, const char *f, ...)
+void fmt(char *buf, LONG size, const char *f, ...)
 {
     FmtOut o;
     va_list ap;

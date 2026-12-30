@@ -101,7 +101,26 @@
 #define MSG_PR_NOMEM                 96
 #define MSG_REPLACE_CANCEL           97
 #define MSG_FILE_EXISTS              98
-#define MSG_COUNT                    99
+#define MSG_MENU_SEARCH              99
+#define MSG_TB_SEARCH                100
+#define MSG_TBH_SEARCH               101
+#define MSG_SR_TITLE                 102
+#define MSG_SR_TEXT                  103
+#define MSG_SR_SEARCH                104
+#define MSG_SR_SHOW                  105
+#define MSG_SR_STOP                  106
+#define MSG_SR_CLOSE                 107
+#define MSG_SR_COL_PAGE              108
+#define MSG_SR_COL_PASSAGE           109
+#define MSG_SR_RUNNING               110
+#define MSG_SR_FOUND                 111
+#define MSG_SR_NONE                  112
+#define MSG_SR_UNREADABLE            113
+#define MSG_SR_STOPPED               114
+#define MSG_SR_LIMIT                 115
+#define MSG_SR_EMPTY                 116
+#define MSG_SR_NOHELP                117
+#define MSG_COUNT                    118
 
 /* the built-in (English) strings, defined where HELPVIEWER_STRINGS is set */
 #ifdef HELPVIEWER_STRINGS
@@ -205,6 +224,25 @@ static const char *const msg_builtin[MSG_COUNT] = {
     "Not enough memory for printing.",
     "Replace|Cancel",
     "%s\nalready exists. Replace it?",
+    "Search...",
+    "Search",
+    "Search all pages of the help (Amiga+F)",
+    "Search the Help",
+    "_Text ",
+    "_Search",
+    "S_how",
+    "Sto_p",
+    "_Close",
+    "Page",
+    "Passage",
+    "Searching: %s",
+    "Passages: %ld, pages: %ld",
+    "Not found.",
+    " (not readable: %ld)",
+    " (stopped)",
+    " (further passages left out)",
+    "Enter a text to search for.",
+    "Open a help directory first.",
 };
 #endif
 

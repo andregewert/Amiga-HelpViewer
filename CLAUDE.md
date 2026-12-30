@@ -16,7 +16,9 @@ Gemeinsame Regeln aller Amiga-Projekte (Submodule `amiga-devkit/`, gepinnt auf e
 |---|---|
 | `src/helpviewer.c` | das Programm: Optionen, Fenster, Verzeichnisbaum, Navigation, Port |
 | `src/printwin.c` | Druckfenster (aus Kickdown übernommen; Korrekturen gehören in beide) |
-| `src/htmltitle.c` | Titel und Links einer Seite, portabel (Test in `tests/`, `make check`) |
+| `src/searchwin.c` | Suchfenster: Suche über alle Seiten, schrittweise in der Ereignisschleife |
+| `src/htmltitle.c` | Titel, Zeichen und Links einer Seite, portabel (Test in `tests/`, `make check`) |
+| `src/htmlfind.c` | Suche im Text einer Seite: reiner Text, Treffer, Textstelle, Anker; portabel (Test in `tests/`) |
 | `src/helpviewer_strings.h` | aus `catalogs/HelpViewer.cd` erzeugt, eingecheckt |
 | `help/<Sprache>/` | eigene Hilfe in Markdown, in jeder Sprache dieselben Dateinamen; `tools/mkhelp.c` macht daraus beim Bauen HTML |
 | `sample/` | kleines Hilfeverzeichnis zum Testen |

@@ -33,6 +33,7 @@ Why HelpViewer?
 More features
 -------------
  - several languages: the drawer of the user's language is opened
+ - search in all pages of the help, with a list of the passages found
  - Home, Back and Forward, copying text, links to the web through OpenURL
  - one window per application, however often its help is called (PORTNAME)
  - English and German
@@ -74,6 +75,10 @@ LICENSE. mdtohtml contains md4c, see Licenses/md4c.license.
 
 History
 -------
+1.1
+ - Edit/Search (Amiga+F) finds a text in all pages of the help and lists the
+   passages; a double-click opens the page at the heading before it
+
 1.0
  - first release as a package of its own (part of TinyDev before)
 
@@ -107,6 +112,7 @@ Warum HelpViewer?
 Weitere Funktionen
 ------------------
  - mehrere Sprachen: die Schublade der eigenen Sprache wird geöffnet
+ - Suche in allen Seiten der Hilfe mit einer Liste der Textstellen
  - Startseite, Zurück und Vor, Text kopieren, Links ins Internet mit OpenURL
  - ein Fenster pro Anwendung, auch bei mehrfachem Aufruf (PORTNAME)
  - Englisch und Deutsch
@@ -150,5 +156,10 @@ LICENSE. mdtohtml enthält md4c, siehe Licenses/md4c.license.
 
 Versionsgeschichte
 ------------------
+1.1
+ - Bearbeiten/Suchen (Amiga+F) findet einen Text in allen Seiten der Hilfe
+   und listet die Textstellen auf; ein Doppelklick öffnet die Seite an der
+   Überschrift davor
+
 1.0
  - erste Veröffentlichung als eigenes Paket (bisher Teil von TinyDev)

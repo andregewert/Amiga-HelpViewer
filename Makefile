@@ -26,11 +26,13 @@ $(error submodules are missing: git submodule update --init --recursive)
 endif
 
 CFLAGS  := -std=gnu99 -m68000 -msoft-float -noixemul -Os -Wall -Wextra -Wshadow -Wconversion \
-           -Wno-pointer-sign -MMD -MP -Isrc -I$(REACTION_GADGETS)/include -I$(HTML_GADGET)/include \
+           -Wno-pointer-sign -MMD -MP -Isrc -I$(DEVKIT)/src \
+           -I$(REACTION_GADGETS)/include -I$(HTML_GADGET)/include \
            -I$(OPENURL)/developer/C/include
 LDFLAGS := -m68000 -msoft-float -noixemul -Wl,-u,___stkinit
 
-OBJECTS := $(B)/helpviewer.o $(B)/printwin.o $(B)/htmltitle.o
+OBJECTS := $(B)/helpviewer.o $(B)/printwin.o $(B)/htmltitle.o \
+           $(B)/searchwin.o $(B)/htmlfind.o $(B)/natsort.o
 CATCOMP := $(DEVKIT)/tools/catcomp.py
 LANGUAGES := $(basename $(notdir $(wildcard catalogs/*.ct)))
 CATALOGS := $(foreach l,$(LANGUAGES),$(O)/Catalogs/$(l)/HelpViewer.catalog)
@@ -52,6 +54,11 @@ $(O)/HelpViewer: $(OBJECTS)
 	$(CC) $(LDFLAGS) -o $@ $(OBJECTS)
 
 $(B)/%.o: src/%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+# natural order of the pages, as in the tree
+$(B)/natsort.o: $(DEVKIT)/src/natsort.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
@@ -106,13 +113,19 @@ $(B)/help.done: $(HELP_SOURCES) tools/help.html $(B)/mkhelp
 	@touch $@
 
 # Host tests of the portable code
-check: $(B)/test_htmltitle
+check: $(B)/test_htmltitle $(B)/test_htmlfind
 	$(B)/test_htmltitle
+	$(B)/test_htmlfind
 
 $(B)/test_htmltitle: src/htmltitle.c src/htmltitle.h tests/test_htmltitle.c
 	@mkdir -p $(dir $@)
 	$(HOST_CC) -std=c99 -g -O1 -fsanitize=address,undefined -Wall -Wextra -Wshadow -Wconversion -Isrc \
 		-o $@ src/htmltitle.c tests/test_htmltitle.c
+
+$(B)/test_htmlfind: src/htmlfind.c src/htmlfind.h src/htmltitle.c src/htmltitle.h tests/test_htmlfind.c
+	@mkdir -p $(dir $@)
+	$(HOST_CC) -std=c99 -g -O1 -fsanitize=address,undefined -Wall -Wextra -Wshadow -Wconversion -Isrc \
+		-o $@ src/htmlfind.c src/htmltitle.c tests/test_htmlfind.c
 
 # HTML documentation of the sources in B/docs (Doxygen on the host)
 include $(DEVKIT)/make/docs.mk

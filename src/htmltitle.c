@@ -1,6 +1,6 @@
 /**
  * @file htmltitle.c
- * @brief Title of an HTML file and URL helpers of the HelpViewer
+ * @brief Title and characters of an HTML file and URL helpers of the HelpViewer
  *        (portable, no Amiga headers).
  *
  * Plain C without the C library (no stdio, no ctype), so it runs in the
@@ -10,11 +10,12 @@
 
 /** A named character reference and its ISO-8859-1 code. */
 typedef struct Entity {
-    const char *name;   /**< the name, without '&' and ';' */
-    unsigned char code; /**< the character */
+    const char *name;       /**< the name, without '&' and ';' */
+    unsigned short code;    /**< the character (Unicode) */
 } Entity;
 
-/** The named references of ISO-8859-1 (and the four of plain XML). */
+/** The named references of ISO-8859-1, the four of plain XML and the
+ *  typographic ones typographic() replaces. */
 static const Entity entities[] = {
     { "amp", '&' }, { "lt", '<' }, { "gt", '>' }, { "quot", '"' }, { "apos", '\'' },
     { "nbsp", 160 }, { "iexcl", 161 }, { "cent", 162 }, { "pound", 163 }, { "curren", 164 },
@@ -36,7 +37,9 @@ static const Entity entities[] = {
     { "eth", 240 }, { "ntilde", 241 }, { "ograve", 242 }, { "oacute", 243 }, { "ocirc", 244 },
     { "otilde", 245 }, { "ouml", 246 }, { "divide", 247 }, { "oslash", 248 }, { "ugrave", 249 },
     { "uacute", 250 }, { "ucirc", 251 }, { "uuml", 252 }, { "yacute", 253 }, { "thorn", 254 },
-    { "yuml", 255 }, { 0, 0 }
+    { "yuml", 255 }, { "ndash", 0x2013 }, { "mdash", 0x2014 }, { "lsquo", 0x2018 },
+    { "rsquo", 0x2019 }, { "sbquo", 0x201A }, { "ldquo", 0x201C }, { "rdquo", 0x201D },
+    { "bdquo", 0x201E }, { "bull", 0x2022 }, { "hellip", 0x2026 }, { 0, 0 }
 };
 
 /**
@@ -85,7 +88,7 @@ static int hex(char c)
  * @param s The text after '&'.
  * @param n Number of characters left.
  * @param[out] used Characters used, including the ';'.
- * @return The character, or -1 if it is not a known reference.
+ * @return The character (Unicode), or -1 if it is not a known reference.
  */
 static int reference(const char *s, long n, long *used)
 {
@@ -100,7 +103,7 @@ static int reference(const char *s, long n, long *used)
             if (d < 0) return -1;
             value = value * base + d;
         }
-        if (k == 0 || i >= n || s[i] != ';' || value <= 0 || value > 255) return -1;
+        if (k == 0 || i >= n || s[i] != ';' || value <= 0) return -1;
         *used = i + 1;
         return value;
     }
@@ -115,6 +118,50 @@ static int reference(const char *s, long n, long *used)
     return -1;
 }
 
+/**
+ * @brief Replacement of a typographic character that ISO-8859-1 lacks:
+ *        dashes, quotation marks, bullet and ellipsis.
+ * @param code The character (Unicode).
+ * @return The text for it (at most three characters), or NULL.
+ */
+static const char *typographic(int code)
+{
+    if (code >= 0x2010 && code <= 0x2015) return "-";
+    if (code >= 0x2018 && code <= 0x201B) return "'";
+    if (code >= 0x201C && code <= 0x201F) return "\"";
+    if (code == 0x2022) return "\xB7";
+    if (code == 0x2026) return "...";
+    return 0;
+}
+
+int html_char(const char *s, long n, long *used, char *out)
+{
+    unsigned char c = (unsigned char)s[0];
+    const char *t = 0;
+    long k = 0;
+    int code = -1, i;
+    *used = 1;
+    out[0] = s[0];
+    if (c == '&') {
+        code = reference(s + 1, n - 1, &k);
+        ++k;
+    } else if ((c == 0xC2 || c == 0xC3) && n > 1 && ((unsigned char)s[1] & 0xC0) == 0x80) {
+        code = ((c & 0x1F) << 6) | ((unsigned char)s[1] & 0x3F);    /* UTF-8 of the Latin-1 range */
+        k = 2;
+    } else if (c == 0xE2 && n > 2 && (unsigned char)s[1] == 0x80 && ((unsigned char)s[2] & 0xC0) == 0x80) {
+        code = 0x2000 | ((unsigned char)s[2] & 0x3F);               /* UTF-8 of U+2000 to U+203F */
+        k = 3;
+    }
+    if (code < 0 || (code > 255 && (t = typographic(code)) == 0)) return 1;
+    *used = k;
+    if (t == 0) {
+        out[0] = (char)code;
+        return 1;
+    }
+    for (i = 0; t[i] != '\0'; ++i) out[i] = t[i];
+    return i;
+}
+
 int html_title(const char *text, long size, char *out, long out_size)
 {
     long start, end, i, n = 0;
@@ -127,28 +174,19 @@ int html_title(const char *text, long size, char *out, long out_size)
     ++start;
     if ((end = find(text, size, start, "</title")) < 0) return 0;
     for (i = start; i < end && n < out_size - 1; ++i) {
-        unsigned char c = (unsigned char)text[i];
+        char c = text[i], chars[HTML_CHAR_MAX];
+        long used;
+        int k, count;
         if (c == ' ' || c == '\t' || c == '\n' || c == '\r') {
             space = n > 0;
             continue;
         }
-        if (c == '&') {
-            long used = 0;
-            int r = reference(text + i + 1, end - i - 1, &used);
-            if (r >= 0) {
-                c = (unsigned char)r;
-                i += used;
-            }
-        } else if ((c == 0xC2 || c == 0xC3) && i + 1 < end &&
-                   ((unsigned char)text[i + 1] & 0xC0) == 0x80) {
-            /* UTF-8 of the Latin-1 range */
-            c = (unsigned char)(((c & 0x1F) << 6) | ((unsigned char)text[i + 1] & 0x3F));
-            ++i;
-        }
-        if (c == 160) c = ' ';
+        count = html_char(text + i, end - i, &used, chars);
+        i += used - 1;
         if (space && n < out_size - 2) out[n++] = ' ';
         space = 0;
-        out[n++] = (char)c;
+        for (k = 0; k < count && n < out_size - 1; ++k)
+            out[n++] = chars[k] == (char)160 ? ' ' : chars[k];
     }
     while (n > 0 && out[n - 1] == ' ') --n;
     out[n] = '\0';

@@ -25,6 +25,7 @@ entstanden und funktioniert mit jedem Verzeichnis aus HTML-Seiten.
 ## Weitere Funktionen
 
 * Mehrere Sprachen: die Schublade der eigenen Sprache wird geöffnet
+* Suche in allen Seiten der Hilfe mit einer Liste der Textstellen
 * Startseite, Zurück und Vor, Text kopieren, Links ins Internet
 * Ein Fenster pro Anwendung, auch bei mehrfachem Aufruf der Hilfe
 * `mdtohtml` meldet tote Links

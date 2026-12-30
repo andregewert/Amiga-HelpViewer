@@ -24,7 +24,8 @@
  * its own. Back and Forward go
  * through the pages seen (with their scroll positions). Project/Print
  * prints the page shown, also as PostScript or PDF (printwin.c); its
- * options are tool types as well. Project/Iconify (or the window's
+ * options are tool types as well. Edit/Search finds a text in all pages
+ * (searchwin.c). Project/Iconify (or the window's
  * iconify gadget) puts the viewer on the Workbench as the program icon,
  * titled with the help's home page.
  *
@@ -115,16 +116,17 @@ struct Library *OpenURLBase = NULL;     /**< openurl.library, opened with the fi
 enum { GID_HTML = 1, GID_VSCROLL, GID_HSCROLL, GID_TREE, GID_TOOLBAR, GID_STATUS };
 /** Menu and toolbar commands (the menu items' user data, the buttons' IDs). */
 enum { MID_OPEN = 1, MID_BACK, MID_FORWARD, MID_ABOUT, MID_QUIT, MID_COPY, MID_SELALL, MID_HOME,
-       MID_SNAPSHOT, MID_PRINT, MID_ICONIFY };
+       MID_SNAPSHOT, MID_PRINT, MID_ICONIFY, MID_SEARCH };
 
 #define MAXHIST 64              /**< pages kept for Back and Forward */
 #define TITLE_READ 4096         /**< bytes of a page searched for its title */
-#define NUMTOOLS 5              /**< toolbar buttons */
+#define NUMTOOLS 6              /**< toolbar buttons */
 #define TOOL_HOME 0             /**< index of Home in tools[] */
 #define TOOL_BACK 1             /**< index of Back */
 #define TOOL_FORWARD 2          /**< index of Forward */
-#define TOOL_OPEN 3             /**< index of Open */
-#define TOOL_PRINT 4            /**< index of Print */
+#define TOOL_SEARCH 3           /**< index of Search */
+#define TOOL_OPEN 4             /**< index of Open */
+#define TOOL_PRINT 5            /**< index of Print */
 
 /** The menus; texts from menu_texts[] (catalog). */
 static struct NewMenu menus[] = {
@@ -145,13 +147,16 @@ static struct NewMenu menus[] = {
     { NM_TITLE, NULL, 0,             0, 0, 0 },
     { NM_ITEM,  NULL, (STRPTR)"C",   0, 0, (APTR)MID_COPY },
     { NM_ITEM,  NULL, (STRPTR)"A",   0, 0, (APTR)MID_SELALL },
+    { NM_ITEM,  NM_BARLABEL, 0,      0, 0, 0 },
+    { NM_ITEM,  NULL, (STRPTR)"F",   0, 0, (APTR)MID_SEARCH },
     { NM_END,   NULL, 0,             0, 0, 0 }
 };
 
 /** Texts of menus[] (MSG_), -1 for bars and the end. */
 static const LONG menu_texts[] = {
     MSG_MENU_PROJECT, MSG_MENU_OPEN, -1, MSG_MENU_HOME, MSG_MENU_BACK, MSG_MENU_FORWARD, -1,
-    MSG_MENU_PRINT, -1, MSG_MENU_SNAPSHOT, -1, MSG_MENU_ABOUT, MSG_MENU_ICONIFY, MSG_MENU_QUIT, MSG_MENU_EDIT, MSG_MENU_COPY, MSG_MENU_SELECTALL, -1
+    MSG_MENU_PRINT, -1, MSG_MENU_SNAPSHOT, -1, MSG_MENU_ABOUT, MSG_MENU_ICONIFY, MSG_MENU_QUIT,
+    MSG_MENU_EDIT, MSG_MENU_COPY, MSG_MENU_SELECTALL, -1, MSG_MENU_SEARCH, -1
 };
 
 /** One toolbar button. */
@@ -166,6 +171,7 @@ static const ToolSpec tools[NUMTOOLS] = {
     { MID_HOME,    MSG_TB_HOME,    MSG_TBH_HOME },
     { MID_BACK,    MSG_TB_BACK,    MSG_TBH_BACK },
     { MID_FORWARD, MSG_TB_FORWARD, MSG_TBH_FORWARD },
+    { MID_SEARCH,  MSG_TB_SEARCH,  MSG_TBH_SEARCH },
     { MID_OPEN,    MSG_TB_OPEN,    MSG_TBH_OPEN },
     { MID_PRINT,   MSG_TB_PRINT,   MSG_TBH_PRINT },
 };
@@ -459,7 +465,7 @@ static int make_toolbar(void)
             hv.labels[i] != NULL ? SBNA_Image : SBNA_Text,
             hv.labels[i] != NULL ? (ULONG)hv.labels[i] : (ULONG)S(tools[i].label),
             SBNA_Enabled, TRUE,
-            SBNA_Spacing, i == TOOL_BACK || i == TOOL_OPEN ? 8 : 0,
+            SBNA_Spacing, i == TOOL_BACK || i == TOOL_SEARCH || i == TOOL_OPEN ? 8 : 0,
             SBNA_Highlight, SBH_RECESS,
             TAG_END);
         if (hv.nodes[i] == NULL) return 0;
@@ -485,7 +491,7 @@ static int make_toolbar(void)
 }
 
 /** @brief Ghost Home, Back and Forward when there is no page to go to,
- *         Print when no page is shown. */
+ *         Print when no page is shown, Search without a directory. */
 static void update_toolbar(void)
 {
     ULONG mask = 0, changed;
@@ -494,6 +500,7 @@ static void update_toolbar(void)
     if (hv.cur <= 0) mask |= 1UL << TOOL_BACK;
     if (hv.cur < 0 || hv.cur >= hv.nhist - 1) mask |= 1UL << TOOL_FORWARD;
     if (hv.cur < 0) mask |= 1UL << TOOL_PRINT;
+    if (hv.root[0] == '\0') mask |= 1UL << TOOL_SEARCH;
     if ((changed = mask ^ hv.disabled) == 0 || hv.bar == NULL) return;
     hv.disabled = mask;
     SetGadgetAttrs((struct Gadget *)hv.bar, hv.win, NULL, SPEEDBAR_Buttons, ~0UL, TAG_END);
@@ -597,6 +604,11 @@ static int show_page(const char *path, int record)
     sync_hscroll();
     update_toolbar();
     return 1;
+}
+
+void open_page(const char *path)
+{
+    show_page(path, 1);
 }
 
 /**
@@ -721,6 +733,7 @@ static int open_location(const char *path)
         return 0;
     }
     strcpy(hv.root, dir);
+    search_set_directory(hv.root);
     /* the home page (the root's index page) has no entry in the tree: its
      * title is the tree's title, Home shows it */
     if (!find_index(hv.root, hv.home, sizeof(hv.home))) hv.home[0] = '\0';
@@ -972,6 +985,7 @@ static void iconify(void)
         return;
     }
     hv.win = NULL;
+    search_hide();
 }
 
 /**
@@ -990,6 +1004,7 @@ static int uniconify(void)
     SetGadgetAttrs((struct Gadget *)hv.bar, w, NULL, SPEEDBAR_Window, (ULONG)w, TAG_DONE);
     set_status(hv.status_text);
     sync_hscroll();
+    search_show(w);
     return 1;
 }
 
@@ -1009,7 +1024,14 @@ static int command(ULONG id)
         case MID_BACK: go(-1); break;
         case MID_FORWARD: go(1); break;
         case MID_PRINT:
-            if (hv.cur >= 0) print_page(hv.screen, hv.winobj, hv.html, hv.hist[hv.cur].path);
+            if (hv.cur < 0) break;
+            search_busy(TRUE);
+            print_page(hv.screen, hv.winobj, hv.html, hv.hist[hv.cur].path);
+            search_busy(FALSE);
+            break;
+        case MID_SEARCH:
+            if (hv.root[0] != '\0') search_open(hv.screen, hv.win);
+            else set_status(S(MSG_SR_NOHELP));
             break;
         case MID_SNAPSHOT: snapshot_window(); break;
         case MID_ICONIFY: iconify(); break;
@@ -1514,18 +1536,20 @@ int main(void)
         /* iconifying changes the window's port: read the mask every time */
         winsig = 0;
         GetAttr(WINDOW_SigMask, hv.winobj, &winsig);
-        sig = Wait(winsig | treesig | portsig | SIGBREAKF_CTRL_C);
+        sig = Wait(winsig | treesig | portsig | search_sigmask() | SIGBREAKF_CTRL_C);
         if (sig & portsig) handle_port();
         if (sig & SIGBREAKF_CTRL_C) done = 1;
         if (sig & treesig)
             SetGadgetAttrs((struct Gadget *)hv.tree, hv.win, NULL,
                            DIRTREE_Refresh, DIRTREE_RF_CHANGED, TAG_DONE);
         if (handle_input()) done = 1;
+        if (!done) search_handle(sig);
     }
     rc = RETURN_OK;
 
 out:
     close_port();
+    search_cleanup();
     if (hv.winobj != NULL) DisposeObject(hv.winobj);    /* disposes all gadgets, the AppIcon */
     else {
         if (hv.html != NULL) DisposeObject(hv.html);

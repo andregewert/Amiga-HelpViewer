@@ -1,6 +1,6 @@
 /**
  * @file htmltitle.h
- * @brief Title of an HTML file and URL helpers of the HelpViewer
+ * @brief Title and characters of an HTML file and URL helpers of the HelpViewer
  *        (portable, no Amiga headers).
  */
 #ifndef HELPVIEWER_HTMLTITLE_H
@@ -12,7 +12,7 @@
  * Takes the text between \<title\> and \</title\> (ignoring case), joins
  * white space to single spaces, decodes character references (named ones
  * of ISO-8859-1, &\#NNN; and &\#xHH;) and turns UTF-8 sequences of the
- * Latin-1 range into ISO-8859-1. Only the given part of the file is
+ * Latin-1 range into ISO-8859-1 (html_char()). Only the given part of the file is
  * searched (the title is near its start).
  *
  * @param text The text (need not be terminated).
@@ -22,6 +22,24 @@
  * @return Non-zero if a title that is not empty was found.
  */
 int html_title(const char *text, long size, char *out, long out_size);
+
+/** Most characters html_char() writes. */
+#define HTML_CHAR_MAX 3
+
+/**
+ * @brief Read one character of an HTML text as ISO-8859-1.
+ *
+ * Decodes a character reference or a UTF-8 sequence of the Latin-1 range.
+ * Dashes, quotation marks and the ellipsis of Unicode become their plain
+ * forms. Anything unknown stays as it is, byte by byte.
+ *
+ * @param s The text (at least one character).
+ * @param n Number of characters left.
+ * @param[out] used Characters read; never fewer than are written.
+ * @param[out] out Buffer of #HTML_CHAR_MAX characters, not terminated.
+ * @return Number of characters written (1 to #HTML_CHAR_MAX).
+ */
+int html_char(const char *s, long n, long *used, char *out);
 
 /**
  * @brief Turn the path of a link (relative, URL style) into an AmigaDOS

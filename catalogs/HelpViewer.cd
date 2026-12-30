@@ -307,3 +307,61 @@ Replace|Cancel
 MSG_FILE_EXISTS (//)
 %s\nalready exists. Replace it?
 ;
+; search window (searchwin.c)
+MSG_MENU_SEARCH (//)
+Search...
+;
+MSG_TB_SEARCH (//)
+Search
+;
+MSG_TBH_SEARCH (//)
+Search all pages of the help (Amiga+F)
+;
+MSG_SR_TITLE (//)
+Search the Help
+;
+MSG_SR_TEXT (//)
+_Text 
+;
+MSG_SR_SEARCH (//)
+_Search
+;
+MSG_SR_SHOW (//)
+S_how
+;
+MSG_SR_STOP (//)
+Sto_p
+;
+MSG_SR_CLOSE (//)
+_Close
+;
+MSG_SR_COL_PAGE (//)
+Page
+;
+MSG_SR_COL_PASSAGE (//)
+Passage
+;
+MSG_SR_RUNNING (//)
+Searching: %s
+;
+MSG_SR_FOUND (//)
+Passages: %ld, pages: %ld
+;
+MSG_SR_NONE (//)
+Not found.
+;
+MSG_SR_UNREADABLE (//)
+ (not readable: %ld)
+;
+MSG_SR_STOPPED (//)
+ (stopped)
+;
+MSG_SR_LIMIT (//)
+ (further passages left out)
+;
+MSG_SR_EMPTY (//)
+Enter a text to search for.
+;
+MSG_SR_NOHELP (//)
+Open a help directory first.
+;

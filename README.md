@@ -25,6 +25,7 @@ directory of HTML pages.
 ## More features
 
 * Several languages: the drawer of the user's language is opened
+* Search in all pages of the help, with a list of the passages found
 * Home, Back and Forward, copying text, links to the web
 * One window per application, however often its help is called
 * `mdtohtml` reports dead links

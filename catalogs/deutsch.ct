@@ -406,3 +406,80 @@ MSG_FILE_EXISTS
 %s\nexistiert bereits. Ersetzen?
 ; %s\nalready exists. Replace it?
 ;
+; search window (searchwin.c)
+MSG_MENU_SEARCH
+Suchen...
+; Search...
+;
+MSG_TB_SEARCH
+Suchen
+; Search
+;
+MSG_TBH_SEARCH
+Alle Seiten der Hilfe durchsuchen (Amiga+F)
+; Search all pages of the help (Amiga+F)
+;
+MSG_SR_TITLE
+Hilfe durchsuchen
+; Search the Help
+;
+MSG_SR_TEXT
+_Text 
+; _Text 
+;
+MSG_SR_SEARCH
+_Suchen
+; _Search
+;
+MSG_SR_SHOW
+_Anzeigen
+; S_how
+;
+MSG_SR_STOP
+Sto_pp
+; Sto_p
+;
+MSG_SR_CLOSE
+S_chließen
+; _Close
+;
+MSG_SR_COL_PAGE
+Seite
+; Page
+;
+MSG_SR_COL_PASSAGE
+Textstelle
+; Passage
+;
+MSG_SR_RUNNING
+Suche läuft: %s
+; Searching: %s
+;
+MSG_SR_FOUND
+Textstellen: %ld, Seiten: %ld
+; Passages: %ld, pages: %ld
+;
+MSG_SR_NONE
+Nicht gefunden.
+; Not found.
+;
+MSG_SR_UNREADABLE
+ (nicht lesbar: %ld)
+;  (not readable: %ld)
+;
+MSG_SR_STOPPED
+ (abgebrochen)
+;  (stopped)
+;
+MSG_SR_LIMIT
+ (weitere Textstellen ausgelassen)
+;  (further passages left out)
+;
+MSG_SR_EMPTY
+Bitte einen Suchtext eingeben.
+; Enter a text to search for.
+;
+MSG_SR_NOHELP
+Bitte zuerst ein Hilfeverzeichnis öffnen.
+; Open a help directory first.
+;
