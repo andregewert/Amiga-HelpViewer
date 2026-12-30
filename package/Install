@@ -6,9 +6,10 @@
 ; Everything goes into one drawer: HelpViewer finds its classes, catalogs and
 ; help pages there (PROGDIR:), so removing the drawer removes HelpViewer. If
 ; chosen, copies of mdtohtml and the gadget classes also go to C: and
-; SYS:Classes/Gadgets. HelpViewer's icon holds the user's settings as tool
-; types: if there is such an icon already, the user chooses to keep it or to
-; take that of the chosen set.
+; SYS:Classes/Gadgets, and an entry for the start menu to SYS:S/Applications.
+; HelpViewer's icon holds the user's settings as tool types: if there is such
+; an icon already, the user chooses to keep it or to take that of the chosen
+; set.
 ;
 (set #l (if (= @language "deutsch") 1 0))
 (set @app-name "HelpViewer")
@@ -48,6 +49,9 @@
 ; earlier installation has put ours there, an update should renew it
 (set #global (if (exists "SYS:Classes/Gadgets/dirtree.gadget" (noreq)) 2 0))
 
+; the start menu of BenchBar reads the desktop files of this drawer
+(set #menu (if (exists "SYS:S/Applications" (noreq)) 4 0))
+
 ; keep the choices short: if one does not fit into a line, the Installer
 ; shows them all in a small font
 (set #parts
@@ -55,13 +59,14 @@
         (prompt (select #l "What should be installed besides HelpViewer?" "Was soll außer dem HelpViewer installiert werden?"))
         (help
             (select #l
-                "HelpViewer does not need the copies in C: and SYS:Classes, as it finds everything in its own drawer. They are for other programs and for the Shell.\n\nThe gadget classes are dirtree.gadget and html.gadget. A newer version that is already installed is not replaced.\n\n"
-                "Der HelpViewer selbst braucht die Kopien in C: und SYS:Classes nicht, er findet alles in seiner eigenen Schublade. Sie sind für andere Programme und die Shell gedacht.\n\nDie Gadget-Klassen sind dirtree.gadget und html.gadget. Eine bereits installierte neuere Version wird nicht ersetzt.\n\n")
+                "HelpViewer does not need the copies in C: and SYS:Classes, as it finds everything in its own drawer. They are for other programs and for the Shell.\n\nThe gadget classes are dirtree.gadget and html.gadget. A newer version that is already installed is not replaced.\n\nThe entry in the start menu is a file in SYS:S/Applications. It is of use if BenchBar is installed, or will be later.\n\n"
+                "Der HelpViewer selbst braucht die Kopien in C: und SYS:Classes nicht, er findet alles in seiner eigenen Schublade. Sie sind für andere Programme und die Shell gedacht.\n\nDie Gadget-Klassen sind dirtree.gadget und html.gadget. Eine bereits installierte neuere Version wird nicht ersetzt.\n\nDer Eintrag im Startmenü ist eine Datei in SYS:S/Applications. Er nützt etwas, wenn BenchBar installiert ist oder später dazukommt.\n\n")
             @askoptions-help)
         (choices
             (select #l "mdtohtml also in C:" "mdtohtml zusätzlich in C:")
-            (select #l "Gadget classes also in SYS:Classes" "Gadget-Klassen zusätzlich in SYS:Classes"))
-        (default #global)))
+            (select #l "Gadget classes also in SYS:Classes" "Gadget-Klassen zusätzlich in SYS:Classes")
+            (select #l "Entry in the start menu (BenchBar)" "Eintrag im Startmenü (BenchBar)"))
+        (default (+ #global #menu))))
 
 (set #style
     (askchoice
@@ -164,6 +169,35 @@
     (
         (P_CLASS "dirtree.gadget")
         (P_CLASS "html.gadget")))
+
+; the entry in the start menu, a desktop file as BenchBar and AppDb read it.
+; It belongs to the user, who may have changed it: it stays as it is unless
+; HelpViewer has got a new place (then its path is not found in it)
+(if (IN #parts 2)
+    (
+        (set #entry "SYS:S/Applications/HelpViewer.desktop")
+        (set #program (tackon #dest "HelpViewer"))
+        (if (= (exists "SYS:S/Applications" (noreq)) 0)
+            (makedir "SYS:S/Applications"))
+        (set #write 1)
+        (if (exists #entry)
+            (if (= (run (cat "Search >NIL: \"" #entry "\" \"" #program "\"")) 0)
+                (set #write 0)))
+        (if #write
+            (textfile
+                (dest #entry)
+                (append (cat
+                    "[Desktop Entry]\n"
+                    "Type=Application\n"
+                    "Name=HelpViewer\n"
+                    "GenericName=Viewer for help pages\n"
+                    "GenericName[deutsch]=Betrachter für Hilfeseiten\n"
+                    "Comment=Shows help pages in HTML\n"
+                    "Comment[deutsch]=Zeigt Hilfeseiten in HTML\n"
+                    "Exec=\"" #program "\"\n"
+                    "TryExec=" #program "\n"
+                    "Categories=Utility;Viewer;\n"
+                    "MimeType=text/html;\n"))))))
 
 (exit
     (select #l
