@@ -32,7 +32,7 @@ CFLAGS  := -std=gnu99 -m68000 -msoft-float -noixemul -Os -Wall -Wextra -Wshadow 
 LDFLAGS := -m68000 -msoft-float -noixemul -Wl,-u,___stkinit
 
 OBJECTS := $(B)/helpviewer.o $(B)/printwin.o $(B)/htmltitle.o \
-           $(B)/searchwin.o $(B)/htmlfind.o $(B)/natsort.o
+           $(B)/searchwin.o $(B)/htmlfind.o $(B)/natsort.o $(B)/tooltypes.o $(B)/icontypes.o
 CATCOMP := $(DEVKIT)/tools/catcomp.py
 LANGUAGES := $(basename $(notdir $(wildcard catalogs/*.ct)))
 CATALOGS := $(foreach l,$(LANGUAGES),$(O)/Catalogs/$(l)/HelpViewer.catalog)
@@ -57,10 +57,10 @@ $(B)/%.o: src/%.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-# natural order of the pages, as in the tree
-$(B)/natsort.o: $(DEVKIT)/src/natsort.c
+# modules of the devkit: natural order of the pages (as in the tree), tool types
+$(B)/natsort.o $(B)/tooltypes.o $(B)/icontypes.o: $(B)/%.o: $(DEVKIT)/src/%.c
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -c -o $@ $<
+	$(CC) $(CFLAGS) -Wno-conversion -Wno-sign-conversion -c -o $@ $<
 
 # in git, so building needs Python only for the catalogs
 src/helpviewer_strings.h: catalogs/HelpViewer.cd $(CATCOMP)

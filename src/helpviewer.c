@@ -78,6 +78,7 @@
 #define HELPVIEWER_STRINGS     /**< the built-in strings are defined here */
 #include "helpviewer_strings.h"
 #include "helpviewer.h"
+#include "icontypes.h"
 #include "htmltitle.h"
 
 /** Version string for the Version command; changes only with a release. */
@@ -875,76 +876,9 @@ static void put_number(char **p, LONG n)
     **p = '\0';
 }
 
-/**
- * @brief The key of a tool type, also of a disabled one ("(KEY=...)").
- * @param tt The tool type.
- * @param key The key.
- * @return Non-zero if the tool type has this key.
- */
-static int has_key(CONST_STRPTR tt, const char *key)
+int write_tooltypes(ToolTypeKey *keys, int count)
 {
-    const char *p = (const char *)tt;
-    if (*p == '(') p++;
-    while (*key && (*p | 0x20) == (*key | 0x20)) p++, key++;
-    return !*key && (!*p || *p == '=' || *p == ')' || *p == ' ');
-}
-
-int write_tooltypes(ToolTypeEntry *e, int count)
-{
-    struct DiskObject *dob;
-    STRPTR *old, *tt;
-    char *disabled, *dp;
-    ULONG nold = 0, n = 0, i, nicons;
-    int k, ok = 0;
-
-    if (IconBase == NULL || opt.icon[0] == '\0' ||
-        ((dob = GetDiskObject((STRPTR)opt.icon)) == NULL &&
-         (dob = GetDiskObjectNew((STRPTR)opt.icon)) == NULL))
-        return 0;
-    for (k = 0; k < count; ++k) e[k].done = FALSE;
-    old = (STRPTR *)dob->do_ToolTypes;
-    while (old != NULL && old[nold] != NULL) ++nold;
-    /* new entries go in front of the NewIcons block */
-    for (nicons = 0; nicons < nold; ++nicons)
-        if (strncmp((const char *)old[nicons], "*** DON'T EDIT", 14) == 0) {
-            if (nicons != 0 && strcmp((const char *)old[nicons - 1], " ") == 0) --nicons;
-            break;
-        }
-    /* old entries + ours + disabled copies ("(" old ")") + NULL */
-    if ((tt = AllocVec((nold + (ULONG)count + 1) * sizeof(STRPTR), MEMF_ANY | MEMF_CLEAR)) != NULL &&
-        (disabled = AllocVec((ULONG)count * (TOOLTYPE_LEN + 2), MEMF_ANY)) != NULL) {
-        dp = disabled;
-        for (i = 0; i <= nold; ++i) {
-            if (i == nicons)                    /* not yet in the icon */
-                for (k = 0; k < count; ++k)
-                    if (!e[k].done && e[k].active) {
-                        tt[n++] = (STRPTR)e[k].text;
-                        e[k].done = TRUE;
-                    }
-            if (i == nold) break;
-            for (k = 0; k < count && !has_key(old[i], e[k].key); ++k) ;
-            if (k == count) tt[n++] = old[i];   /* not ours */
-            else if (!e[k].done) {
-                e[k].done = TRUE;
-                if (e[k].active) tt[n++] = (STRPTR)e[k].text;
-                else if (old[i][0] == '(') tt[n++] = old[i];
-                else if (strlen((const char *)old[i]) < TOOLTYPE_LEN) {    /* default now: disable it */
-                    strcpy(dp, "(");
-                    strcat(dp, (const char *)old[i]);
-                    strcat(dp, ")");
-                    tt[n++] = (STRPTR)dp;
-                    dp += strlen(dp) + 1;
-                }
-            }                                   /* duplicates are dropped */
-        }
-        dob->do_ToolTypes = tt;
-        ok = PutDiskObject((STRPTR)opt.icon, dob) != 0;
-        dob->do_ToolTypes = old;
-        FreeVec(disabled);
-    }
-    if (tt != NULL) FreeVec(tt);
-    FreeDiskObject(dob);
-    return ok;
+    return IconBase != NULL && opt.icon[0] != '\0' && icontypes_merge(opt.icon, keys, count) == 0;
 }
 
 /**
@@ -953,19 +887,16 @@ int write_tooltypes(ToolTypeEntry *e, int count)
  */
 static void snapshot_window(void)
 {
-    ToolTypeEntry e;
-    char *p = e.text;
+    ToolTypeKey key = { "WINDOW", NULL, TRUE, 0 };
+    char value[48], *p = value;
 
     if (hv.win == NULL) return;
-    strcpy(p, "WINDOW=");
-    p += 7;
     put_number(&p, hv.win->LeftEdge); *p++ = ',';
     put_number(&p, hv.win->TopEdge); *p++ = ',';
     put_number(&p, hv.win->Width); *p++ = ',';
     put_number(&p, hv.win->Height);
-    e.key = "WINDOW";
-    e.active = TRUE;
-    set_status(S(write_tooltypes(&e, 1) ? MSG_SNAPSHOT_DONE : MSG_SNAPSHOT_FAILED));
+    key.value = value;
+    set_status(S(write_tooltypes(&key, 1) ? MSG_SNAPSHOT_DONE : MSG_SNAPSHOT_FAILED));
 }
 
 /** @brief Iconify the window: the program icon on the Workbench stands for it. */

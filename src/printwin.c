@@ -590,41 +590,39 @@ static int same_options(const PrintSettings *a, const PrintSettings *b)
  * @param[out] e The entry.
  * @param key Its name.
  * @param active FALSE for the default value.
- * @param value Its value, NULL for a switch.
+ * @param value Its value, NULL for a switch; not copied.
  */
-static void entry(ToolTypeEntry *e, const char *key, BOOL active, const char *value)
+static void entry(ToolTypeKey *e, const char *key, BOOL active, const char *value)
 {
     e->key = key;
+    e->value = value;
     e->active = active;
-    if (value) fmt(e->text, sizeof(e->text), "%s=%s", key, value);
-    else fmt(e->text, sizeof(e->text), "%s", key);
 }
 
 /** @brief Write the print options into the program icon. */
 static void save_options(void)
 {
-    ToolTypeEntry e[11];
-    char num[12];
+    ToolTypeKey e[11];
+    char dpi[12], size[12], margins[48];
     int k = 0;
 
     entry(&e[k++], "PRINT_MODE", set.prmode >= 0,
           prmode_names[set.prmode >= 0 && set.prmode < NUMPRMODES ? set.prmode : 0]);
     entry(&e[k++], "PS_LEVEL", set.pslevel != 2, set.pslevel == 1 ? "1" : "2");
-    fmt(num, sizeof(num), "%ld", (long)set.primagedpi);
-    entry(&e[k++], "PRINT_IMAGEDPI", set.primagedpi != 0, num);
+    fmt(dpi, sizeof(dpi), "%ld", (long)set.primagedpi);
+    entry(&e[k++], "PRINT_IMAGEDPI", set.primagedpi != 0, dpi);
     entry(&e[k++], "PRINT_TO", set.prdest != PRDEST_FILE,
           prdest_names[set.prdest >= 0 && set.prdest < NUMPRDESTS ? set.prdest : 0]);
     entry(&e[k++], "PRINT_DEVICE", set.prdevice[0] != 0, set.prdevice);
     entry(&e[k++], "PAPER", set.paper != PAPER_A4,
           paper_names[set.paper >= 0 && set.paper < NUMPAPERS ? set.paper : 0]);
-    entry(&e[k], "MARGINS", set.margins[0] != 20 || set.margins[1] != 20 || set.margins[2] != 20 ||
-          set.margins[3] != 20, NULL);
-    fmt(e[k].text, sizeof(e[k].text), "MARGINS=%ld,%ld,%ld,%ld", (long)set.margins[0],
+    fmt(margins, sizeof(margins), "%ld,%ld,%ld,%ld", (long)set.margins[0],
         (long)set.margins[1], (long)set.margins[2], (long)set.margins[3]);
-    k++;
+    entry(&e[k++], "MARGINS", set.margins[0] != 20 || set.margins[1] != 20 || set.margins[2] != 20 ||
+          set.margins[3] != 20, margins);
     entry(&e[k++], "PRINT_SERIF", set.prserif, NULL);
-    fmt(num, sizeof(num), "%ld", (long)set.prsize);
-    entry(&e[k++], "PRINT_SIZE", set.prsize != 10, num);
+    fmt(size, sizeof(size), "%ld", (long)set.prsize);
+    entry(&e[k++], "PRINT_SIZE", set.prsize != 10, size);
     entry(&e[k++], "NOPAGENUMBERS", !set.prpagenumbers, NULL);
     entry(&e[k++], "NOPRINTBACKGROUNDS", !set.prbackgrounds, NULL);
     write_tooltypes(e, k);

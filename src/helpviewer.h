@@ -11,16 +11,9 @@
 #include <intuition/classusr.h>
 #include <intuition/screens.h>
 
-#define PATHMAX 512             /**< size of path buffers */
-#define TOOLTYPE_LEN 64         /**< size of a tool type written by write_tooltypes() */
+#include "tooltypes.h"
 
-/** A tool type to write into the program icon with write_tooltypes(). */
-typedef struct ToolTypeEntry {
-    const char *key;            /**< its name ("PAPER"), compared without case */
-    BOOL active;                /**< FALSE: the default value; an entry in the icon is disabled ("(KEY=...)") */
-    BOOL done;                  /**< used by write_tooltypes() */
-    char text[TOOLTYPE_LEN];    /**< "KEY" or "KEY=value" */
-} ToolTypeEntry;
+#define PATHMAX 512             /**< size of path buffers */
 
 /**
  * @brief Return a text in the user's language.
@@ -64,18 +57,12 @@ void fmt(char *buf, LONG size, const char *f, ...);
 void open_page(const char *path);
 
 /**
- * @brief Write tool types into the program icon.
- *
- * An entry already in the icon (also as a disabled "(KEY=...)") is
- * replaced in its place; an entry that is the default now (not active)
- * is disabled, so the icon still shows what can be set. New entries go
- * in front of a NewIcons block. Other tool types stay as they are.
- *
- * @param e The entries.
+ * @brief Write tool types into the program icon with icontypes_merge().
+ * @param keys The tool types.
  * @param count Their number.
- * @return Non-zero if the icon was written.
+ * @return Non-zero if the icon has them now.
  */
-int write_tooltypes(ToolTypeEntry *e, int count);
+int write_tooltypes(ToolTypeKey *keys, int count);
 
 /**
  * @brief Take the print options from the tool types of the program icon
