@@ -13,7 +13,7 @@
 ;
 (set #l (if (= @language "deutsch") 1 0))
 (set @app-name "HelpViewer")
-(set @default-dest "Work:")
+(set @default-dest "SYS:Tools")
 
 (welcome
     (select #l
