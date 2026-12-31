@@ -2,7 +2,7 @@ Short:        Viewer for HTML help pages, OS 3.2
 Author:       André Gewert <agewert@ubergeek.de>
 Uploader:     André Gewert <agewert@ubergeek.de>
 Type:         text/hyper
-Version:      1.0
+Version:      1.1
 Architecture: m68k-amigaos >= 3.2.0
 Requires:     AmigaOS 3.2
 Distribution: Aminet
@@ -80,11 +80,12 @@ LICENSE. mdtohtml contains md4c, see Licenses/md4c.license.
 History
 -------
 1.1
+ - first release as a package of its own
  - Edit/Search (Amiga+F) finds a text in all pages of the help and lists the
    passages; a double-click opens the page at the heading before it
 
 1.0
- - first release as a package of its own (part of TinyDev before)
+ - part of TinyDev 1.0
 
 ------------------------------------------------------------------------------
 
@@ -165,9 +166,10 @@ LICENSE. mdtohtml enthält md4c, siehe Licenses/md4c.license.
 Versionsgeschichte
 ------------------
 1.1
+ - erste Veröffentlichung als eigenes Paket
  - Bearbeiten/Suchen (Amiga+F) findet einen Text in allen Seiten der Hilfe
    und listet die Textstellen auf; ein Doppelklick öffnet die Seite an der
    Überschrift davor
 
 1.0
- - erste Veröffentlichung als eigenes Paket (bisher Teil von TinyDev)
+ - Teil von TinyDev 1.0
