@@ -15,17 +15,21 @@ directory of HTML pages.
   itself from the titles of the pages.
 * **Markdown, if you like:** if you prefer to write in Markdown, convert your texts with
   `mdtohtml` (included). This is very convenient for developers, but not required.
+* **Ready-made development environment:** [TinyDev](https://github.com/andregewert/Amiga-TinyDev) has a
+  project template for help pages, checks the links while you write and converts and shows the
+  pages from its menu.
 * **Readable everywhere:** the same pages can be viewed in your favourite browser, on the Amiga
   and on any other computer, and put on the web as they are.
 * **Light and fast:** HelpViewer is a small program, not a full browser. In return it always shows
   a clear table of contents.
+* **Simple search across the whole documentation:** one search goes through all pages and lists the
+  passages found; a double-click leads there.
 * **Excellent printing:** pages go to the printer through its driver or are saved as PostScript or
   PDF, with paper size, margins and page numbers.
 
 ## More features
 
 * Several languages: the drawer of the user's language is opened
-* Search in all pages of the help, with a list of the passages found
 * Home, Back and Forward, copying text, links to the web
 * One window per application, however often its help is called
 * `mdtohtml` reports dead links

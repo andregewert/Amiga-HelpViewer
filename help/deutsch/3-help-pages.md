@@ -43,6 +43,17 @@ werden gemeldet. Die Vorlage ist eine HTML-Datei mit den Platzhaltern
 `$title$`, `$encoding$` und `$body$`; ohne `TEMPLATE` wird ein einfacher Rahmen
 verwendet.
 
+## Mit TinyDev
+
+Der Editor [TinyDev](https://github.com/andregewert/Amiga-TinyDev) ist eine bequeme
+Entwicklungsumgebung für Dokumentationsprojekte:
+
+- Die Projektvorlage *Hilfeseiten* richtet alles ein: Beispielseiten, eine
+  Seitenvorlage und die Befehle des Menüs *Erstellen*.
+- *Erstellen* wandelt die Seiten um, *Ausführen* zeigt sie im HelpViewer an.
+- Beim Schreiben hebt TinyDev die Markdown-Syntax hervor, listet die
+  Überschriften auf und meldet tote Links.
+
 ## Weitergabe
 
 Der HelpViewer steht unter der MIT-Lizenz und darf mit eigenen Programmen

@@ -22,18 +22,22 @@ Why HelpViewer?
  - Markdown, if you like: if you prefer to write in Markdown, convert your
    texts with mdtohtml (included). This is very convenient for developers,
    but not required.
+ - Ready-made development environment: the editor TinyDev (dev/misc on Aminet)
+   has a project template for help pages, checks the links while you write and
+   converts and shows the pages from its menu.
  - Readable everywhere: the same pages can be viewed in your favourite
    browser, on the Amiga and on any other computer, and put on the web as
    they are.
  - Light and fast: HelpViewer is a small program, not a full browser. In
    return it always shows a clear table of contents.
+ - Simple search across the whole documentation: one search goes through all
+   pages and lists the passages found; a double-click leads there.
  - Excellent printing: pages go to the printer through its driver or are
    saved as PostScript or PDF, with paper size, margins and page numbers.
 
 More features
 -------------
  - several languages: the drawer of the user's language is opened
- - search in all pages of the help, with a list of the passages found
  - Home, Back and Forward, copying text, links to the web through OpenURL
  - one window per application, however often its help is called (PORTNAME)
  - English and German
@@ -99,12 +103,17 @@ Warum HelpViewer?
  - Markdown, wenn man möchte: Wer seine Texte lieber in Markdown schreibt,
    wandelt sie mit dem mitgelieferten mdtohtml um. Das ist für Entwickler
    sehr bequem, aber keine Voraussetzung.
+ - Fertige Entwicklungsumgebung: Der Editor TinyDev (dev/misc im Aminet)
+   bringt eine Projektvorlage für Hilfeseiten mit, prüft die Links schon beim
+   Schreiben und wandelt die Seiten per Menü um und zeigt sie an.
  - Überall lesbar: Dieselben Seiten lassen sich im Lieblings-Browser ansehen,
    auf dem Amiga und auf jedem anderen Rechner, und unverändert ins Internet
    stellen.
  - Leicht und schnell: Der HelpViewer ist ein kleines Programm und kein
    ausgewachsener Browser. Dafür zeigt er immer ein übersichtliches
    Inhaltsverzeichnis an.
+ - Einfache Suche über die gesamte Dokumentation: Eine Suche geht durch alle
+   Seiten und listet die Textstellen auf, ein Doppelklick führt dorthin.
  - Hervorragend drucken: Seiten werden über den Druckertreiber ausgegeben
    oder als PostScript oder PDF gespeichert, mit Papierformat, Rändern und
    Seitenzahlen.
@@ -112,7 +121,6 @@ Warum HelpViewer?
 Weitere Funktionen
 ------------------
  - mehrere Sprachen: die Schublade der eigenen Sprache wird geöffnet
- - Suche in allen Seiten der Hilfe mit einer Liste der Textstellen
  - Startseite, Zurück und Vor, Text kopieren, Links ins Internet mit OpenURL
  - ein Fenster pro Anwendung, auch bei mehrfachem Aufruf (PORTNAME)
  - Englisch und Deutsch

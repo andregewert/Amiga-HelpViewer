@@ -15,17 +15,21 @@ entstanden und funktioniert mit jedem Verzeichnis aus HTML-Seiten.
   Inhaltsverzeichnis entsteht von selbst aus den Titeln der Seiten.
 * **Markdown, wenn man möchte:** Wer seine Texte lieber in Markdown schreibt, wandelt sie mit dem
   mitgelieferten `mdtohtml` um. Das ist für Entwickler sehr bequem, aber keine Voraussetzung.
+* **Fertige Entwicklungsumgebung:** [TinyDev](https://github.com/andregewert/Amiga-TinyDev) bringt eine
+  Projektvorlage für Hilfeseiten mit, prüft die Links schon beim Schreiben und wandelt die Seiten
+  per Menü um und zeigt sie an.
 * **Überall lesbar:** Dieselben Seiten lassen sich im Lieblings-Browser ansehen, auf dem Amiga und
   auf jedem anderen Rechner, und unverändert ins Internet stellen.
 * **Leicht und schnell:** Der HelpViewer ist ein kleines Programm und kein ausgewachsener Browser.
   Dafür zeigt er immer ein übersichtliches Inhaltsverzeichnis an.
+* **Einfache Suche über die gesamte Dokumentation:** Eine Suche geht durch alle Seiten und listet
+  die Textstellen auf, ein Doppelklick führt dorthin.
 * **Hervorragend drucken:** Seiten werden über den Druckertreiber ausgegeben oder als PostScript
   oder PDF gespeichert, mit Papierformat, Rändern und Seitenzahlen.
 
 ## Weitere Funktionen
 
 * Mehrere Sprachen: die Schublade der eigenen Sprache wird geöffnet
-* Suche in allen Seiten der Hilfe mit einer Liste der Textstellen
 * Startseite, Zurück und Vor, Text kopieren, Links ins Internet
 * Ein Fenster pro Anwendung, auch bei mehrfachem Aufruf der Hilfe
 * `mdtohtml` meldet tote Links

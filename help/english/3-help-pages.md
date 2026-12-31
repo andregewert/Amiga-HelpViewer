@@ -41,6 +41,17 @@ Links to other `.md` files then lead to the HTML pages. Dead links are
 reported. The template is an HTML file with the placeholders `$title$`,
 `$encoding$` and `$body$`; without `TEMPLATE` a simple frame is used.
 
+## With TinyDev
+
+The editor [TinyDev](https://github.com/andregewert/Amiga-TinyDev) is a convenient
+development environment for documentation projects:
+
+- The project template *Help pages* sets up everything: sample pages, a page
+  template and the commands of the *Build* menu.
+- *Build* converts the pages, *Run* shows them in HelpViewer.
+- While you write, TinyDev highlights the Markdown syntax, lists the headings
+  and reports dead links.
+
 ## Distribution
 
 HelpViewer is released under the MIT License and may be delivered with your own
